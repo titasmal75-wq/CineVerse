@@ -1,13 +1,12 @@
 import "../Bar.css";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../context/useAuth.js";
-import { useSavedMovies } from "../context/useSavedMovies.js";
+import MovieSearch from "./MovieSearch.jsx";
 
 const SAVED_PATHS = ["/saved", "/favourite", "/watchlist"];
 
 export default function Navbar() {
   const { user } = useAuth();
-  const { mergedSaved, wishlist } = useSavedMovies();
   const { pathname } = useLocation();
   const isSavedRoute = SAVED_PATHS.includes(pathname);
 
@@ -31,19 +30,6 @@ export default function Navbar() {
                 className={() => (isSavedRoute ? "active" : "")}
               >
                 Saved
-                {mergedSaved.length > 0 && (
-                  <span className="gn-08-fav-count">{mergedSaved.length}</span>
-                )}
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/wishlist">
-                Wishlist
-                {wishlist.length > 0 && (
-                  <span className="gn-08-fav-count gn-08-fav-count--cyan">
-                    {wishlist.length}
-                  </span>
-                )}
               </NavLink>
             </li>
             <li>
@@ -53,6 +39,8 @@ export default function Navbar() {
         </nav>
 
         <div className="gn-08-actions">
+          <MovieSearch className="movie-search--navbar" />
+
           <NavLink
             className={({ isActive }) =>
               `gn-08-profile-btn ${isActive ? "active" : ""}`

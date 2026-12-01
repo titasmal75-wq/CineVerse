@@ -90,7 +90,6 @@ export default function MovieDetails() {
 
       <div className="md-content">
 
-
         <Link to="/" className="md-back-link">
           <FiArrowLeft /> Back
         </Link>

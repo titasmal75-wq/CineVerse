@@ -28,11 +28,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 0 20px;
+  gap: 14px;
+  padding: 0 18px;
   height: 60px;
   border-radius: 17px;
-  background: rgba(10, 10, 14, 0.82);
+  background: rgba(10, 10, 14, 0.84);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
 }
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -83,12 +83,14 @@
 .gn-08-bar nav a {
   display: flex;
   align-items: center;
+  gap: 6px;
   white-space: nowrap;
   height: 38px;
-  padding: 0 16px;
+  padding: 0 13px;
+  border: 1px solid transparent;
   border-radius: 10px;
   font: 600 13.5px/1 system-ui, -apple-system, sans-serif;
-  color: rgba(240, 240, 255, 0.65);
+  color: rgba(240, 240, 255, 0.68);
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -102,32 +104,15 @@
 .gn-08-bar nav a[aria-current="page"] {
   color: #ffffff;
   background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-color: rgba(168, 85, 247, 0.35);
   box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
 }
 
-.gn-08-fav-count {
-  margin-left: 7px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(244, 63, 94, 0.24);
-  border: 1px solid rgba(244, 63, 94, 0.5);
-  color: #fda4af;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.gn-08-fav-count--cyan {
-  background: rgba(6, 182, 212, 0.22);
-  border-color: rgba(34, 211, 238, 0.5);
-  color: #a5f3fc;
-}
-
-/* Profile button */
+/* Search + Profile actions */
 .gn-08-actions {
   display: flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -177,6 +162,38 @@
 }
 
 /* Responsive */
+@media (max-width: 1040px) {
+  .gn-08-bar {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    row-gap: 8px;
+  }
+
+  .gn-08-brand {
+    order: 1;
+  }
+
+  .gn-08-actions {
+    order: 2;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .gn-08-bar nav {
+    order: 3;
+    flex: 1 0 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 6px;
+  }
+
+  .gn-08-bar nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .gn-08-frame {
     top: 12px;
@@ -185,19 +202,23 @@
     width: calc(100% - 24px);
   }
 
-  .gn-08-bar {
-    padding: 0 12px;
-    gap: 10px;
-    height: 54px;
-  }
-
   .gn-08-profile-label {
     display: none;
+  }
+
+  .gn-08-profile-btn {
+    padding: 4px;
   }
 
   .gn-08-bar nav a {
     padding: 0 10px;
     font-size: 12.5px;
     height: 34px;
+  }
+
+  .movie-search--navbar {
+    flex: 1 1 160px;
+    width: auto;
+    max-width: none;
   }
 }

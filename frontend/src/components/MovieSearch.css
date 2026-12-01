@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVBAR MOVIE SEARCH — PITCH BLACK GLASSMORPHISM
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.movie-search {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 440px);
+  margin: 0 0 18px auto;
+}
+
+.movie-search--navbar {
+  flex: 0 1 250px;
+  width: clamp(170px, 21vw, 250px);
+  margin: 0;
+}
+
+.movie-search__form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 10px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.movie-search__form:hover {
+  border-color: rgba(192, 132, 252, 0.35);
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.movie-search__form:focus-within {
+  border-color: rgba(192, 132, 252, 0.72);
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16), 0 0 18px rgba(168, 85, 247, 0.2);
+}
+
+.movie-search__icon {
+  flex: 0 0 auto;
+  color: rgba(192, 132, 252, 0.85);
+  font-size: 15px;
+}
+
+.movie-search__form input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font: 500 13.5px/1.3 system-ui, -apple-system, sans-serif;
+}
+
+.movie-search__form input::placeholder {
+  color: rgba(235, 235, 255, 0.45);
+}
+
+.movie-search__clear {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.movie-search__clear:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ── Dropdown ───────────────────────────────────────────────────────────── */
+.movie-search__dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 340px;
+  max-width: min(420px, calc(100vw - 32px));
+  left: auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(10, 10, 14, 0.96);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(124, 58, 237, 0.18);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.movie-search__dropdown ul {
+  max-height: 390px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.movie-search__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 6px;
+  border-radius: 11px;
+  transition: background 0.18s ease;
+}
+
+.movie-search__item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.movie-search__result {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.movie-search__result:focus-visible {
+  outline: 2px solid rgba(192, 132, 252, 0.65);
+  outline-offset: -2px;
+}
+
+.movie-search__result img {
+  width: 36px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  background: #07070b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+}
+
+.movie-search__meta {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.movie-search__meta strong,
+.movie-search__meta small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-search__meta strong {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #ffffff;
+}
+
+.movie-search__meta small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(235, 235, 255, 0.56);
+  font-size: 11.5px;
+}
+
+.movie-search__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+/* ── Favourite & Watchlist Quick Toggles inside Search Result ───────────── */
+.movie-search__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.movie-search__action-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.movie-search__action-btn:hover {
+  background: rgba(244, 63, 94, 0.28);
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #ffffff;
+}
+
+.movie-search__action-btn.is-liked {
+  background: #f43f5e;
+  border-color: #f43f5e;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+}
+
+.movie-search__action-btn.is-liked svg {
+  fill: #ffffff;
+}
+
+.movie-search__action-btn--watchlist:hover,
+.movie-search__action-btn--watchlist.is-saved {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
+}
+
+.movie-search__action-btn--watchlist.is-saved svg {
+  fill: #ffffff;
+}
+
+.movie-search__message {
+  margin: 0;
+  padding: 16px;
+  color: rgba(240, 240, 255, 0.72);
+  font-size: 13px;
+  text-align: center;
+}
+
+.movie-search__message--error {
+  color: #fda4af;
+}
+
+@media (max-width: 1024px) {
+  .movie-search__dropdown {
+    left: 0;
+    right: auto;
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .movie-search {
+    margin-bottom: 14px;
+  }
+
+  .movie-search--navbar {
+    margin-bottom: 0;
+  }
+
+  .movie-search__dropdown {
+    min-width: 280px;
+  }
+}
