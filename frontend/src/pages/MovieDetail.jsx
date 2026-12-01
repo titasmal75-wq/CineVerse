@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { FiStar, FiArrowLeft, FiClock, FiCalendar, FiPlay, FiFilm } from "react-icons/fi";
+import { FiStar, FiArrowLeft, FiClock, FiCalendar, FiPlay, FiHeart, FiBookmark, FiGift } from "react-icons/fi";
 import movieApi, { getBackdropUrl, getPosterUrl } from "../rest api layer/movieApi";
+import { useSavedMovies } from "../context/useSavedMovies.js";
 import "./MovieDetails.css";
 
 export default function MovieDetails() {
@@ -9,6 +10,7 @@ export default function MovieDetails() {
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { isInList, toggleListItem } = useSavedMovies();
 
   useEffect(() => {
     let alive = true;
@@ -69,15 +71,15 @@ export default function MovieDetails() {
     movie.credits?.cast?.length > 0
       ? movie.credits.cast.slice(0, 15)
       : movie.cast?.length > 0
-      ? movie.cast.slice(0, 15)
-      : [];
+        ? movie.cast.slice(0, 15)
+        : [];
   const trailer = movie.videos?.results?.find(
     (v) => v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser")
   );
 
   return (
     <div className="md-page">
-      
+
       {backdropUrl && (
         <div
           className="md-backdrop"
@@ -88,14 +90,14 @@ export default function MovieDetails() {
 
       <div className="md-content">
 
-        
+
         <Link to="/" className="md-back-link">
           <FiArrowLeft /> Back
         </Link>
 
-       
+
         <div className="md-card">
-          
+
           <div className="md-poster-section">
             <img
               src={posterUrl}
@@ -105,6 +107,33 @@ export default function MovieDetails() {
                 e.target.src = "https://via.placeholder.com/500x750/141028/ffffff?text=No+Poster";
               }}
             />
+            <button
+              type="button"
+              className={`md-fav-btn ${isInList("favourites", movie.id) ? "is-liked" : ""}`}
+              onClick={() => toggleListItem("favourites", movie)}
+              aria-pressed={isInList("favourites", movie.id)}
+            >
+              <FiHeart />
+              {isInList("favourites", movie.id) ? "Saved in Favourites" : "Add to Favourites"}
+            </button>
+            <button
+              type="button"
+              className={`md-fav-btn md-fav-btn--watchlist ${isInList("watchlist", movie.id) ? "is-liked" : ""}`}
+              onClick={() => toggleListItem("watchlist", movie)}
+              aria-pressed={isInList("watchlist", movie.id)}
+            >
+              <FiBookmark />
+              {isInList("watchlist", movie.id) ? "In Watchlist" : "Add to Watchlist"}
+            </button>
+            <button
+              type="button"
+              className={`md-fav-btn md-fav-btn--wishlist ${isInList("wishlist", movie.id) ? "is-liked" : ""}`}
+              onClick={() => toggleListItem("wishlist", movie)}
+              aria-pressed={isInList("wishlist", movie.id)}
+            >
+              <FiGift />
+              {isInList("wishlist", movie.id) ? "In Wishlist" : "Add to Wishlist"}
+            </button>
             {trailer && (
               <a
                 href={`https://www.youtube.com/watch?v=${trailer.key}`}
@@ -117,7 +146,7 @@ export default function MovieDetails() {
             )}
           </div>
 
-          
+
           <div className="md-info-section">
             <h1 className="md-title">
               {movie.title}{" "}
@@ -207,10 +236,10 @@ export default function MovieDetails() {
               </div>
             )}
 
-          
-           
-                     
-          
+
+
+
+
           </div>
         </div>
       </div>

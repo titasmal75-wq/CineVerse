@@ -60,13 +60,12 @@ body,
 #root {
     width: 100%;
     min-height: 100%;
+    background-color: #000000;
 }
 
-
-
 body {
-    background-color: var(--page-background);
-    color: var(--text-primary);
+    background-color: #000000;
+    color: #ffffff;
     font-family: Arial, sans-serif;
     line-height: 1.6;
 }

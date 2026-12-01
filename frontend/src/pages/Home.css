@@ -1,4 +1,7 @@
-/* ───── Home Page ───── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   HOME PAGE & HERO — PITCH BLACK CINEMA STYLING
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .home-page {
   position: relative;
   z-index: 1;
@@ -12,28 +15,31 @@
 .error-banner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 18px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  background: rgba(244, 63, 94, 0.14);
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: rgba(244, 63, 94, 0.12);
   border: 1px solid rgba(244, 63, 94, 0.35);
   color: #fecdd3;
   font-size: 14px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
 }
 
-
+/* ── Hero Banner ────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 520px;
-  border-radius: 22px;
+  min-height: 580px;
+  border-radius: 24px;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  margin-bottom: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  margin-bottom: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.95),
+    0 0 35px rgba(124, 58, 237, 0.16);
+  background: #0a0a0f;
 }
 
 .hero__backdrop {
@@ -42,94 +48,113 @@
   background-size: cover;
   background-position: center 20%;
   transition: background-image 0.6s ease;
+  filter: contrast(1.05) brightness(1.08) saturate(1.05);
 }
 
 .hero__fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(10, 8, 20, 0.97) 0%,
-    rgba(10, 8, 20, 0.55) 50%,
-    rgba(10, 8, 20, 0.15) 100%
-  );
+  background: 
+    /* Bottom blend to ground the text */
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.4) 30%,
+      transparent 65%
+    ),
+    /* Left-side soft shadow behind text, keeping center and right clear & visible */
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.5) 35%,
+      rgba(0, 0, 0, 0.15) 60%,
+      transparent 80%
+    );
 }
 
 .hero__body {
   position: relative;
   z-index: 2;
-  max-width: 640px;
-  padding: 44px;
+  max-width: 680px;
+  padding: 48px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .hero__badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
+  gap: 7px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(183, 163, 255, 0.18);
-  border: 1px solid rgba(183, 163, 255, 0.35);
-  color: #c4b5fd;
-  font-size: 12px;
-  font-weight: 600;
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  color: #d8b4fe;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   width: fit-content;
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
 }
 
 .hero__title {
-  font-size: clamp(28px, 4.5vw, 46px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin: 0;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 
 .hero__meta {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 13.5px;
-  color: rgba(240, 240, 255, 0.72);
+  gap: 16px;
+  font-size: 14px;
+  color: rgba(240, 240, 255, 0.8);
 }
 
 .hero__rating {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: #fbbf24;
-  font-weight: 700;
+  font-weight: 750;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero__overview {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: rgba(240, 240, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.68;
+  color: rgba(235, 235, 255, 0.88);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .hero__actions {
   display: flex;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 12px;
+  margin-top: 6px;
 }
-
 
 .hero__dots {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .hero__dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.25);
@@ -139,99 +164,108 @@
 }
 
 .hero__dot.active {
-  width: 24px;
-  border-radius: 4px;
-  background: #c4b5fd;
+  width: 28px;
+  border-radius: 5px;
+  background: #c084fc;
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.6);
 }
 
+/* Hero Action Buttons */
 .btn-accent {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 22px;
-  border-radius: 10px;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 12px;
   border: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 700;
   cursor: pointer;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
   color: #fff;
-  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.45);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+  transition: all 0.22s ease;
 }
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.55);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.65);
 }
 
 .btn-glass {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 14px;
-  font-weight: 600;
+  gap: 7px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 14.5px;
+  font-weight: 650;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  backdrop-filter: blur(10px);
-  transition: all 0.2s ease;
+  backdrop-filter: blur(12px);
+  transition: all 0.22s ease;
 }
 
 .btn-glass:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
 }
 
 .btn-glass:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
-
+/* ── Movies Sections ────────────────────────────────────────────────────── */
 .movies-section {
-  margin-bottom: 44px;
+  margin-bottom: 50px;
 }
 
 .section-header {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 12px;
 }
 
 .section-header h2 {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin: 0;
+  color: #ffffff;
 }
 
 .section-tag {
-  font-size: 12.5px;
-  color: rgba(240, 240, 255, 0.5);
+  font-size: 13px;
+  color: rgba(192, 132, 252, 0.8);
+  font-weight: 600;
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 22px;
 }
 
+/* Skeleton Loading */
 .card-skeleton {
-  aspect-ratio: 2 / 3.3;
-  border-radius: 14px;
+  aspect-ratio: 2 / 3.2;
+  border-radius: 16px;
   background: linear-gradient(
     110deg,
-    rgba(255, 255, 255, 0.04) 25%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.04) 75%
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 @keyframes shimmer {
@@ -239,33 +273,39 @@
   to   { background-position: -200% 0; }
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .hero {
-    min-height: 420px;
+    min-height: 460px;
   }
 
   .hero__body {
-    padding: 24px 20px;
+    padding: 28px 24px;
+    max-width: 100%;
   }
 
   .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 16px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    min-height: 360px;
-    border-radius: 16px;
+    min-height: 400px;
+    border-radius: 18px;
   }
 
   .hero__title {
-    font-size: 24px;
+    font-size: 26px;
+  }
+
+  .hero__body {
+    padding: 20px 16px;
   }
 
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 14px;
   }
 }

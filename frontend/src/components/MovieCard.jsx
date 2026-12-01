@@ -1,32 +1,45 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FiStar, FiHeart } from "react-icons/fi";
+import { FiStar, FiHeart, FiBookmark, FiGift } from "react-icons/fi";
 import { getPosterUrl } from "../rest api layer/movieApi";
+import { useSavedMovies } from "../context/useSavedMovies.js";
 import "./MovieCard.css";
 
 export default function MovieCard({ movie, onToggleFavorite }) {
   const [imgError, setImgError] = useState(false);
-  const [liked, setLiked] = useState(false);
+  const { isInList, toggleListItem } = useSavedMovies();
 
   if (!movie) return null;
 
-  const poster = imgError
-    ? "https://via.placeholder.com/500x750/141028/fff?text=No+Poster"
-    : getPosterUrl(movie.poster_path);
+  const movieId = movie.movieId ?? movie.id;
+  const liked = isInList("favourites", movieId);
+  const savedForLater = isInList("watchlist", movieId);
+  const onWishlist = isInList("wishlist", movieId);
 
-  const year = movie.release_date ? movie.release_date.slice(0, 4) : "";
-  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "NR";
+  const poster =
+    imgError || !movie.poster_path
+      ? "https://via.placeholder.com/500x750/0c0a16/c084fc?text=No+Poster"
+      : getPosterUrl(movie.poster_path);
 
-  const toggleFav = (e) => {
+  const year = movie.release_date
+    ? String(movie.release_date).slice(0, 4)
+    : movie.release_year
+    ? String(Math.round(Number(movie.release_year)))
+    : "";
+  const rating = movie.vote_average ? Number(movie.vote_average).toFixed(1) : "NR";
+
+  const handleToggle = async (e, listKey) => {
     e.preventDefault();
     e.stopPropagation();
-    setLiked(!liked);
-    onToggleFavorite?.(movie, !liked);
+    const nextState = await toggleListItem(listKey, movie);
+    if (listKey === "favourites") {
+      onToggleFavorite?.(movie, nextState);
+    }
   };
 
   return (
     <article className="mc">
-      <Link to={`/movie/${movie.id}`} className="mc__link">
+      <Link to={`/movie/${movieId}`} className="mc__link">
 
         {/* Poster */}
         <div className="mc__poster-wrap">
@@ -51,11 +64,38 @@ export default function MovieCard({ movie, onToggleFavorite }) {
 
           {/* Fav button */}
           <button
+            type="button"
             className={`mc__fav ${liked ? "is-liked" : ""}`}
-            onClick={toggleFav}
-            aria-label="Toggle Favorite"
+            onClick={(e) => handleToggle(e, "favourites")}
+            aria-label={liked ? `Remove ${movie.title} from favourites` : `Add ${movie.title} to favourites`}
+            aria-pressed={liked}
+            title={liked ? "Remove from favourites" : "Add to favourites"}
           >
             <FiHeart />
+          </button>
+
+          {/* Watchlist button */}
+          <button
+            type="button"
+            className={`mc__watchlist ${savedForLater ? "is-saved" : ""}`}
+            onClick={(e) => handleToggle(e, "watchlist")}
+            aria-label={savedForLater ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
+            aria-pressed={savedForLater}
+            title={savedForLater ? "Remove from watchlist" : "Add to watchlist"}
+          >
+            <FiBookmark />
+          </button>
+
+          {/* Wishlist button */}
+          <button
+            type="button"
+            className={`mc__wishlist ${onWishlist ? "is-wished" : ""}`}
+            onClick={(e) => handleToggle(e, "wishlist")}
+            aria-label={onWishlist ? `Remove ${movie.title} from wishlist` : `Add ${movie.title} to wishlist`}
+            aria-pressed={onWishlist}
+            title={onWishlist ? "Remove from wishlist" : "Add to wishlist"}
+          >
+            <FiGift />
           </button>
 
           {/* Rating pill */}

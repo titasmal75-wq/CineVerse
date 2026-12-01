@@ -65,3 +65,4 @@ export const movieDetails = async (req, res) => {
 };
 
 
+

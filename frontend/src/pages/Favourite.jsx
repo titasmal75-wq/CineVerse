@@ -1,3 +1,5 @@
+import SavedCollection from "./SavedCollection";
+
 export default function Favourite() {
-  return <div>Favourite</div>;
+  return <SavedCollection defaultTab="favourites" />;
 }

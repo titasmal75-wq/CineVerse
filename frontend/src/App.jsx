@@ -3,7 +3,6 @@ import UniversalBackground from "./components/Background";
 import RoutePage from "./routes/route";
 import "./index.css";
 
-
 function App() {
   return (
     <>

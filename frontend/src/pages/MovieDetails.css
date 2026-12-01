@@ -110,6 +110,103 @@
   box-shadow: 0 8px 24px rgba(225, 29, 72, 0.55);
 }
 
+.md-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-weight: 650;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.md-fav-btn:hover {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(244, 63, 94, 0.5);
+  transform: translateY(-2px);
+}
+
+.md-fav-btn.is-liked {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: rgba(244, 63, 94, 0.75);
+  color: #fecdd3;
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+}
+
+.md-fav-btn.is-liked svg {
+  fill: #f43f5e;
+  color: #f43f5e;
+}
+
+.md-fav-btn--watchlist:hover {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(139, 92, 246, 0.55);
+}
+
+.md-fav-btn--watchlist.is-liked {
+  background: rgba(139, 92, 246, 0.24);
+  border-color: rgba(167, 139, 250, 0.78);
+  color: #ede9fe;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+}
+
+.md-fav-btn--watchlist.is-liked svg {
+  fill: #a78bfa;
+  color: #a78bfa;
+}
+
+.md-fav-btn--wishlist:hover {
+  background: rgba(6, 182, 212, 0.18);
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+.md-fav-btn--wishlist.is-liked {
+  background: rgba(6, 182, 212, 0.22);
+  border-color: rgba(34, 211, 238, 0.78);
+  color: #cffafe;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
+}
+
+.md-fav-btn--wishlist.is-liked svg {
+  fill: rgba(34, 211, 238, 0.35);
+  color: #22d3ee;
+}
+
+.md-watchlist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  background: rgba(168, 85, 247, 0.1);
+  color: #e9d5ff;
+  font-weight: 650;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.md-watchlist-btn:hover,
+.md-watchlist-btn.is-saved {
+  background: rgba(139, 92, 246, 0.3);
+  border-color: rgba(192, 132, 252, 0.75);
+  transform: translateY(-2px);
+}
+
+.md-watchlist-btn.is-saved svg {
+  fill: #e9d5ff;
+}
+
 /* Info Section */
 .md-info-section {
   display: flex;
