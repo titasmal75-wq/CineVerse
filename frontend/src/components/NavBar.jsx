@@ -35,6 +35,9 @@ export default function Navbar() {
             <li>
               <NavLink to="/recommendations">Find your Type</NavLink>
             </li>
+            <li>
+              <NavLink to="/assistant">AI Assistant</NavLink>
+            </li>
           </ul>
         </nav>
 

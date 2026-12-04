@@ -7,6 +7,7 @@ import FindYourType from "../pages/FindYourType";
 import Auth from "../pages/Auth";
 import SavedCollection from "../pages/SavedCollection";
 import Wishlist from "../pages/Wishlist";
+import Assistant from "../pages/Assistant";
 
 export default function RoutePage() {
   return (
@@ -21,6 +22,7 @@ export default function RoutePage() {
       <Route path="/login" element={<Auth />} />
       <Route path="/movie/:id" element={<MovieDetails />} />
       <Route path="/recommendations" element={<FindYourType />} />
+      <Route path="/assistant" element={<Assistant />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

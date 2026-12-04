@@ -28,7 +28,12 @@ export const mlApi = {
   searchMovies: (q, limit = 10) =>
     mlRequest(`/movies/search?q=${encodeURIComponent(q)}&limit=${limit}`),
 
- 
+  assistantChat: (messages) =>
+    mlRequest("/assistant/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages }),
+    }),
+
   health: () => mlRequest("/health"),
 };
 

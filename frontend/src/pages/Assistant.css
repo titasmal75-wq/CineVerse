@@ -1,0 +1,240 @@
+.assistant-page {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 900px);
+  margin: 0 auto;
+  padding: 104px 0 64px;
+  color: #fff;
+}
+
+.assistant-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.assistant-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.assistant-heading h1 {
+  margin: 8px 0;
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+.assistant-heading p {
+  color: rgba(235, 235, 255, 0.68);
+}
+
+.assistant-panel {
+  display: flex;
+  min-height: min(640px, calc(100svh - 280px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(12, 12, 18, 0.78);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+.assistant-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.assistant-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.assistant-identity__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+  font-size: 19px;
+}
+
+.assistant-identity div {
+  display: grid;
+  gap: 2px;
+}
+
+.assistant-identity strong {
+  font-size: 14px;
+}
+
+.assistant-identity div span {
+  color: rgba(235, 235, 255, 0.55);
+  font-size: 12px;
+}
+
+.assistant-reset,
+.assistant-composer button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 17px;
+}
+
+.assistant-reset:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.assistant-reset:disabled,
+.assistant-composer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.assistant-messages {
+  display: flex;
+  min-height: 260px;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.assistant-message {
+  max-width: min(82%, 640px);
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  color: rgba(248, 248, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant-message--assistant {
+  border-top-left-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.assistant-message--user {
+  align-self: flex-end;
+  border-color: rgba(192, 132, 252, 0.28);
+  border-top-right-radius: 5px;
+  background: rgba(124, 58, 237, 0.28);
+}
+
+.assistant-message--typing {
+  color: rgba(235, 235, 255, 0.6);
+  font-style: italic;
+}
+
+.assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 3px;
+}
+
+.assistant-suggestions button {
+  padding: 9px 12px;
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.1);
+  color: rgba(248, 244, 255, 0.9);
+  font-size: 12px;
+}
+
+.assistant-suggestions button:hover {
+  background: rgba(124, 58, 237, 0.24);
+}
+
+.assistant-error {
+  margin: 0 24px 12px;
+  color: #fda4af;
+  font-size: 13px;
+}
+
+.assistant-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 20px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.assistant-composer:focus-within {
+  border-color: rgba(192, 132, 252, 0.62);
+}
+
+.assistant-composer textarea {
+  width: 100%;
+  min-height: 42px;
+  max-height: 140px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.assistant-composer textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.assistant-composer button {
+  border: 0;
+  background: linear-gradient(135deg, #9333ea, #6366f1);
+}
+
+.assistant-composer button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.assistant-disclaimer {
+  padding: 10px 20px 16px;
+  color: rgba(235, 235, 255, 0.4);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .assistant-page {
+    padding-top: 88px;
+  }
+
+  .assistant-panel {
+    min-height: calc(100svh - 250px);
+  }
+
+  .assistant-messages {
+    padding: 18px 14px;
+  }
+
+  .assistant-message {
+    max-width: 92%;
+  }
+}
