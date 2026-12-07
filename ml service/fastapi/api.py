@@ -26,7 +26,7 @@ from Recommadation_Pipeline.recommender import MovieRecommender
 app = FastAPI(
     title="CineVerse AI API",
     description="Movie recommendations and AI movie assistant",
-    version="2.0.0"
+    version="1.0.0"
 )
 
 app.add_middleware(
@@ -102,7 +102,7 @@ async def assistant_chat(req: AssistantChatRequest):
     if req.messages[-1].role != "user":
         raise HTTPException(status_code=422, detail="The last message must be from the user.")
 
-    model = os.getenv("NVIDIA_MODEL", "nvidia/llama-3.1-nemotron-70b-instruct")
+    model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning")
     api_url = os.getenv(
         "NVIDIA_API_BASE_URL",
         "https://integrate.api.nvidia.com/v1/chat/completions",

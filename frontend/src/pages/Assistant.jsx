@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUp, FiFilm, FiMessageCircle, FiRotateCcw } from "react-icons/fi";
+import {
+  FiArrowUp,
+  FiFilm,
+  FiMessageCircle,
+  FiRotateCcw,
+  FiUser,
+  FiZap,
+} from "react-icons/fi";
 import { mlApi } from "../rest api layer/mlApi";
 import "./Assistant.css";
 
@@ -13,6 +20,7 @@ const SUGGESTIONS = [
   "What should I watch if I liked Interstellar?",
   "Suggest a funny movie for tonight",
 ];
+const MAX_MESSAGE_LENGTH = 4000;
 
 export default function Assistant() {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
@@ -62,7 +70,7 @@ export default function Assistant() {
   return (
     <main className="assistant-page">
       <header className="assistant-heading">
-        <span className="assistant-eyebrow"><FiFilm aria-hidden="true" /> YOUR MOVIE COMPANION</span>
+        <span className="assistant-eyebrow"><FiZap aria-hidden="true" /> YOUR MOVIE COMPANION</span>
         <h1>Meet CineMate</h1>
         <p>Get thoughtful movie recommendations or chat about your favorites.</p>
       </header>
@@ -73,7 +81,7 @@ export default function Assistant() {
             <span className="assistant-identity__icon"><FiMessageCircle aria-hidden="true" /></span>
             <div>
               <strong>CineMate</strong>
-              <span>Powered by NVIDIA AI</span>
+              <span><i className="assistant-status" /> Ready to talk movies</span>
             </div>
           </div>
           <button
@@ -90,26 +98,47 @@ export default function Assistant() {
 
         <div className="assistant-messages" ref={conversationRef} aria-live="polite">
           {messages.map((message, index) => (
-            <div
-              className={`assistant-message assistant-message--${message.role}`}
+            <article
+              className={`assistant-turn assistant-turn--${message.role}`}
               key={`${message.role}-${index}`}
             >
-              {message.content}
-            </div>
+              <span className="assistant-turn__avatar" aria-hidden="true">
+                {message.role === "assistant" ? <FiFilm /> : <FiUser />}
+              </span>
+              <div className="assistant-turn__body">
+                <span className="assistant-turn__name">
+                  {message.role === "assistant" ? "CineMate" : "You"}
+                </span>
+                <div className={`assistant-message assistant-message--${message.role}`}>
+                  {message.content}
+                </div>
+              </div>
+            </article>
           ))}
           {loading && (
-            <div className="assistant-message assistant-message--assistant assistant-message--typing">
-              CineMate is thinking…
-            </div>
+            <article className="assistant-turn assistant-turn--assistant" role="status">
+              <span className="assistant-turn__avatar" aria-hidden="true"><FiFilm /></span>
+              <div className="assistant-turn__body">
+                <span className="assistant-turn__name">CineMate</span>
+                <div className="assistant-message assistant-message--assistant assistant-message--typing">
+                  <span className="assistant-typing-dots" aria-label="CineMate is thinking">
+                    <i /><i /><i />
+                  </span>
+                </div>
+              </div>
+            </article>
           )}
           {messages.length === 1 && !loading && (
-            <div className="assistant-suggestions" aria-label="Try asking">
-              {SUGGESTIONS.map((suggestion) => (
-                <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)}>
-                  {suggestion}
-                </button>
-              ))}
-            </div>
+            <section className="assistant-starters" aria-label="Try asking">
+              <span>Not sure where to start?</span>
+              <div className="assistant-suggestions">
+                {SUGGESTIONS.map((suggestion) => (
+                  <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)}>
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
         </div>
 
@@ -134,7 +163,7 @@ export default function Assistant() {
             }}
             placeholder="Ask for a recommendation or talk movies…"
             aria-label="Message CineMate"
-            maxLength={4000}
+            maxLength={MAX_MESSAGE_LENGTH}
             rows={2}
             disabled={loading}
           />
@@ -146,6 +175,10 @@ export default function Assistant() {
             <FiArrowUp aria-hidden="true" />
           </button>
         </form>
+        <div className="assistant-composer-hint">
+          <span>Enter to send <b>·</b> Shift + Enter for a new line</span>
+          <span>{input.length}/{MAX_MESSAGE_LENGTH}</span>
+        </div>
         <p className="assistant-disclaimer">CineMate can make mistakes. Check movie details before you decide.</p>
       </section>
     </main>

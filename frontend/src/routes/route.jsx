@@ -8,6 +8,7 @@ import Auth from "../pages/Auth";
 import SavedCollection from "../pages/SavedCollection";
 import Wishlist from "../pages/Wishlist";
 import Assistant from "../pages/Assistant";
+import AIMovieAssistant from "../components/AIMovieAssistant";
 
 export default function RoutePage() {
   return (
@@ -23,6 +24,7 @@ export default function RoutePage() {
       <Route path="/movie/:id" element={<MovieDetails />} />
       <Route path="/recommendations" element={<FindYourType />} />
       <Route path="/assistant" element={<Assistant />} />
+      <Route path="/ai-assistant" element={<AIMovieAssistant />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

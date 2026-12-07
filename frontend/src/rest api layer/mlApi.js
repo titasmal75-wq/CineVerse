@@ -1,4 +1,6 @@
-const ML_BASE_URL = import.meta.env.VITE_ML_API_URL || "http://localhost:8000";
+const ML_BASE_URL = (
+  import.meta.env.VITE_ML_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 async function mlRequest(endpoint, options = {}) {
   const url = `${ML_BASE_URL}${endpoint}`;
