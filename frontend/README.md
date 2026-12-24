@@ -1,16 +1,61 @@
-# React + Vite
+# CineVerse Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The CineVerse frontend is a React 19 single-page application built with Vite. It provides authentication, movie discovery and details, saved collections, recommendations, and the CineMate chat assistant.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- React Router
+- Vite
+- Axios and Fetch API
+- Context-based auth and saved-movie state
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js
+- The CineVerse backend running on port `5000`
+- The optional ML API running on port `8000`
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```powershell
+cd frontend
+npm install
+```
+
+Create `frontend/.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:5000/api
+VITE_API_BASE_URL=http://localhost:5000/api/movies
+VITE_ML_API_URL=http://localhost:8000
+```
+
+The URL values above are the development defaults and can be changed for deployed services.
+
+## Run
+
+```powershell
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## Quality and Build
+
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
+
+`npm run preview` serves the production build locally after it has been created.
+
+## Main Features
+
+- Popular, trending, and searchable TMDB movies
+- Movie detail pages
+- Registration and login with refresh-token session handling
+- Favourites, watchlist, and wishlist collections
+- Content-based movie recommendations
+- CineMate AI movie chat
