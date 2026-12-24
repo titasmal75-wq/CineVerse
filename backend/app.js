@@ -17,6 +17,14 @@ app.use(cors({
     credentials: true
 }));
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "CineVerse backend is running",
+        timestamp: new Date().toISOString()
+    });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/movies", movieRoutes);
 app.use("/api/favourites", favouriteRoutes);
