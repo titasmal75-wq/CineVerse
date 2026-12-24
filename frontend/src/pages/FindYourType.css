@@ -5,14 +5,14 @@
   width: 100%;
   max-width: 1300px;
   margin: 0 auto;
-  padding: 100px 20px 80px;
+  padding: 24px clamp(16px, 2.4vw, 32px) 80px;
   color: #fff;
 }
 
 /* ── Header ── */
 .fyt-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: clamp(24px, 4vw, 40px);
 }
 
 .fyt-header h1 {
@@ -36,12 +36,12 @@
 /* ── Filter Panel ── */
 .fyt-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 22px;
   background: rgba(12, 12, 16, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
-  padding: 32px;
+  padding: clamp(18px, 3vw, 32px);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 
@@ -95,6 +95,7 @@
 
 .genre-chip {
   padding: 8px 16px;
+  min-height: 40px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
@@ -237,9 +238,14 @@
   margin-top: 6px;
 }
 
+.fyt-actions button {
+  min-height: 44px;
+}
+
 /* ── Results ── */
 .fyt-results-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 14px;
   margin-bottom: 24px;
@@ -269,6 +275,7 @@
 
 /* ML Result Card */
 .ml-card {
+  min-width: 0;
   background: rgba(15, 15, 20, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
@@ -290,13 +297,37 @@
     0 0 20px rgba(168, 85, 247, 0.28);
 }
 
+.ml-card__header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .ml-card__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 16px;
   font-weight: 750;
   color: #fff;
   margin: 0;
   line-height: 1.35;
   transition: color 0.2s ease;
+}
+
+.ml-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.ml-card__rating {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
 }
 
 .ml-card:hover .ml-card__title {
@@ -330,8 +361,9 @@
 .ml-card__fav {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
@@ -434,6 +466,7 @@
 
 .fyt-error {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
@@ -443,6 +476,16 @@
   border: 1px solid rgba(244, 63, 94, 0.35);
   color: #fecdd3;
   font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.fyt-error > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fyt-error code {
+  overflow-wrap: anywhere;
 }
 
 .fyt-skeleton-grid {
@@ -467,6 +510,10 @@
 
 @media (max-width: 600px) {
   .fyt-row { grid-template-columns: 1fr; }
-  .fyt-panel { padding: 22px 18px; }
+  .fyt-panel { padding: 20px 16px; }
   .fyt-grid { grid-template-columns: 1fr; }
+  .fyt-results-header { align-items: flex-start; }
+  .ml-card { padding: 18px 16px; }
+  .ml-card__actions { gap: 4px; }
+  .ml-card__fav { width: 36px; height: 36px; }
 }

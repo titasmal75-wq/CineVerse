@@ -6,8 +6,6 @@
 .universal-bg {
   position: fixed !important;
   inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
   z-index: 0 !important;
   pointer-events: none;
   overflow: hidden;
@@ -187,9 +185,17 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding-top: 90px;
+  min-width: 0;
+  --content-top-spacing: 92px;
+  padding-top: var(--content-top-spacing);
   display: flex;
   flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .app-content {
+    --content-top-spacing: 132px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

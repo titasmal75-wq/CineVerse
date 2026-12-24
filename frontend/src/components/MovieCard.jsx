@@ -39,19 +39,20 @@ export default function MovieCard({ movie, onToggleFavorite }) {
 
   return (
     <article className="mc">
-      <Link to={`/movie/${movieId}`} className="mc__link">
-
-        {/* Poster */}
-        <div className="mc__poster-wrap">
+      <div className="mc__poster-wrap">
+        <Link
+          to={`/movie/${movieId}`}
+          className="mc__poster-link"
+          aria-label={`View details for ${movie.title}`}
+        >
           <img
             className="mc__poster"
             src={poster}
-            alt={movie.title}
+            alt=""
             loading="lazy"
             onError={() => setImgError(true)}
           />
 
-          {/* Hover overlay with overview */}
           <div className="mc__overlay">
             <p className="mc__overview">
               {movie.overview
@@ -61,56 +62,53 @@ export default function MovieCard({ movie, onToggleFavorite }) {
                 : "No overview available."}
             </p>
           </div>
+        </Link>
 
-          {/* Fav button */}
-          <button
-            type="button"
-            className={`mc__fav ${liked ? "is-liked" : ""}`}
-            onClick={(e) => handleToggle(e, "favourites")}
-            aria-label={liked ? `Remove ${movie.title} from favourites` : `Add ${movie.title} to favourites`}
-            aria-pressed={liked}
-            title={liked ? "Remove from favourites" : "Add to favourites"}
-          >
-            <FiHeart />
-          </button>
+        <button
+          type="button"
+          className={`mc__fav ${liked ? "is-liked" : ""}`}
+          onClick={(e) => handleToggle(e, "favourites")}
+          aria-label={liked ? `Remove ${movie.title} from favourites` : `Add ${movie.title} to favourites`}
+          aria-pressed={liked}
+          title={liked ? "Remove from favourites" : "Add to favourites"}
+        >
+          <FiHeart />
+        </button>
 
-          {/* Watchlist button */}
-          <button
-            type="button"
-            className={`mc__watchlist ${savedForLater ? "is-saved" : ""}`}
-            onClick={(e) => handleToggle(e, "watchlist")}
-            aria-label={savedForLater ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
-            aria-pressed={savedForLater}
-            title={savedForLater ? "Remove from watchlist" : "Add to watchlist"}
-          >
-            <FiBookmark />
-          </button>
+        <button
+          type="button"
+          className={`mc__watchlist ${savedForLater ? "is-saved" : ""}`}
+          onClick={(e) => handleToggle(e, "watchlist")}
+          aria-label={savedForLater ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
+          aria-pressed={savedForLater}
+          title={savedForLater ? "Remove from watchlist" : "Add to watchlist"}
+        >
+          <FiBookmark />
+        </button>
 
-          {/* Wishlist button */}
-          <button
-            type="button"
-            className={`mc__wishlist ${onWishlist ? "is-wished" : ""}`}
-            onClick={(e) => handleToggle(e, "wishlist")}
-            aria-label={onWishlist ? `Remove ${movie.title} from wishlist` : `Add ${movie.title} to wishlist`}
-            aria-pressed={onWishlist}
-            title={onWishlist ? "Remove from wishlist" : "Add to wishlist"}
-          >
-            <FiGift />
-          </button>
+        <button
+          type="button"
+          className={`mc__wishlist ${onWishlist ? "is-wished" : ""}`}
+          onClick={(e) => handleToggle(e, "wishlist")}
+          aria-label={onWishlist ? `Remove ${movie.title} from wishlist` : `Add ${movie.title} to wishlist`}
+          aria-pressed={onWishlist}
+          title={onWishlist ? "Remove from wishlist" : "Add to wishlist"}
+        >
+          <FiGift />
+        </button>
 
-          {/* Rating pill */}
-          <div className="mc__rating">
-            <FiStar />
-            <span>{rating}</span>
-          </div>
+        <div className="mc__rating">
+          <FiStar />
+          <span>{rating}</span>
         </div>
+      </div>
 
-        {/* Info */}
-        <div className="mc__info">
+      <div className="mc__info">
+        <Link to={`/movie/${movieId}`} className="mc__title-link">
           <h3 className="mc__title">{movie.title}</h3>
-          <span className="mc__year">{year}</span>
-        </div>
-      </Link>
+        </Link>
+        <span className="mc__year">{year}</span>
+      </div>
     </article>
   );
 }

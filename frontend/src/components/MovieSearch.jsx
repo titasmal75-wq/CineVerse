@@ -7,7 +7,7 @@ import "./MovieSearch.css";
 
 const POSTER_FALLBACK = "https://via.placeholder.com/92x138/0a0a0f/c084fc?text=No+Poster";
 
-export default function MovieSearch({ className = "" }) {
+export default function MovieSearch({ className = "", onNavigate }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -71,6 +71,7 @@ export default function MovieSearch({ className = "" }) {
   }, []);
 
   function openMovie(movie) {
+    onNavigate?.();
     setIsOpen(false);
     setQuery("");
     setResults([]);

@@ -45,9 +45,9 @@ function MLCard({ movie }) {
 
   const cardContent = (
     <>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+      <div className="ml-card__header">
         <p className="ml-card__title">{movie.title}</p>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+        <div className="ml-card__actions">
           {movie.vote_average > 0 && (
             <span className="ml-card__rating">
               <FiStar size={11} />
@@ -210,7 +210,9 @@ export default function FindYourType() {
         <p>Tell us what you love — our ML model finds movies made for you.</p>
         {apiOnline === false && (
           <div className="fyt-error" style={{ marginTop: 14, justifyContent: "center" }}>
-            ⚠ ML API offline — run <code>uvicorn api:app --port 8000</code> to enable recommendations.
+            <span>
+              ⚠ ML API offline — run <code>uvicorn api:app --port 8000</code> to enable recommendations.
+            </span>
           </div>
         )}
       </div>

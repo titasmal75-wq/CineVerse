@@ -1,6 +1,6 @@
 .profile-page {
   min-height: auto;
-  padding: 30px 24px 64px;
+  padding: 24px clamp(16px, 2.4vw, 32px) 64px;
   color: #f5f2ff;
   background: transparent;
   font-family: system-ui, "Segoe UI", sans-serif;
@@ -82,10 +82,12 @@
 .profile-identity > p:last-child {
   margin: 5px 0 0;
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .profile-member {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-left: auto;
@@ -95,6 +97,7 @@
 
 .profile-signout {
   padding: 8px 12px;
+  min-height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.06);
@@ -122,6 +125,8 @@
   display: inline-flex;
   margin-top: 20px;
   padding: 11px 16px;
+  min-height: 44px;
+  align-items: center;
   border: 1px solid rgba(206, 184, 255, 0.4);
   border-radius: 10px;
   background: linear-gradient(120deg, #8159df, #a34ce0);
@@ -239,7 +244,7 @@
 
 @media (max-width: 700px) {
   .profile-page {
-    padding: 96px 18px 40px;
+    padding: 24px 18px 40px;
   }
 
   .profile-grid {
@@ -264,12 +269,12 @@
 
   .profile-identity {
     flex: 1;
-    min-width: 180px;
+    min-width: 0;
   }
 
   .profile-member {
     width: 100%;
-    margin-left: 70px;
+    margin-left: 0;
   }
 
   .profile-card {

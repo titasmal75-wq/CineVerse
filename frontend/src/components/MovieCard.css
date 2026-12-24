@@ -21,10 +21,10 @@
     0 0 22px rgba(168, 85, 247, 0.28);
 }
 
-.mc__link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.mc__poster-link {
+  position: absolute;
+  inset: 0;
+  display: block;
   color: inherit;
   text-decoration: none;
 }
@@ -36,6 +36,17 @@
   aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #080808;
+}
+
+.mc__title-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mc__title-link:hover {
+  color: inherit;
 }
 
 .mc__poster {
@@ -69,6 +80,10 @@
 }
 
 .mc:hover .mc__overlay {
+  opacity: 1;
+}
+
+.mc:focus-within .mc__overlay {
   opacity: 1;
 }
 
@@ -106,6 +121,11 @@
 }
 
 .mc:hover .mc__fav {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mc:focus-within .mc__fav {
   opacity: 1;
   transform: scale(1);
 }
@@ -155,6 +175,11 @@
   transform: scale(1);
 }
 
+.mc:focus-within .mc__watchlist {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .mc__watchlist:hover,
 .mc__watchlist.is-saved {
   background: #8b5cf6;
@@ -189,6 +214,11 @@
 
 .mc:hover .mc__wishlist,
 .mc__wishlist.is-wished {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mc:focus-within .mc__wishlist {
   opacity: 1;
   transform: scale(1);
 }
@@ -253,4 +283,57 @@
   color: rgba(192, 132, 252, 0.85);
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+
+@media (max-width: 480px) {
+  .mc {
+    border-radius: 12px;
+  }
+
+  .mc__info {
+    padding: 10px 10px 12px;
+  }
+
+  .mc__title {
+    font-size: 13px;
+  }
+}
+
+@media (hover: none) {
+  .mc:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .mc:hover .mc__poster {
+    transform: none;
+  }
+
+  .mc:hover .mc__overlay {
+    opacity: 0;
+  }
+
+  .mc__fav,
+  .mc__watchlist,
+  .mc__wishlist {
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .mc__fav {
+    top: 8px;
+    right: 8px;
+  }
+
+  .mc__watchlist {
+    top: 54px;
+    right: 8px;
+  }
+
+  .mc__wishlist {
+    top: 100px;
+    right: 8px;
+  }
 }

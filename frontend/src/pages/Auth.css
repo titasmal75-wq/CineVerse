@@ -1,9 +1,8 @@
 .auth-page {
   display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--content-top-spacing, 92px));
   place-items: center;
-  padding: 104px 20px 36px;
+  padding: 24px clamp(16px, 5vw, 36px) 36px;
   color: #f5f2ff;
 }
 
