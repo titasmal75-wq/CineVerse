@@ -320,6 +320,13 @@
   font-weight: 750;
 }
 
+.ml-card__source {
+  color: rgba(192, 132, 252, 0.85);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .ml-card__fav {
   display: grid;
   place-items: center;

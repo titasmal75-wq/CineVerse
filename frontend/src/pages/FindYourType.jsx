@@ -92,6 +92,9 @@ function MLCard({ movie }) {
       </div>
 
       <div className="ml-card__meta">
+        <span className="ml-card__source">
+          {movie.source === "tmdb" ? "TMDB" : "ML"}
+        </span>
         {movie.release_year && (
           <span>{Math.round(movie.release_year)}</span>
         )}
@@ -131,10 +134,10 @@ export default function FindYourType() {
   const [castInput, setCastInput]           = useState("");
   const [directorInput, setDirectorInput]   = useState("");
   const [keywordsInput, setKeywordsInput]   = useState("");
+  const [language, setLanguage]             = useState("");
   const [minYear, setMinYear]               = useState(1990);
   const [minRating, setMinRating]           = useState(6);
   const [strict, setStrict]                 = useState(false);
-  const [topN, setTopN]                     = useState(12);
 
 
   const [results, setResults]   = useState([]);
@@ -162,10 +165,10 @@ export default function FindYourType() {
     setCastInput("");
     setDirectorInput("");
     setKeywordsInput("");
+    setLanguage("");
     setMinYear(1990);
     setMinRating(6);
     setStrict(false);
-    setTopN(12);
     setResults([]);
     setSearched(false);
     setError(null);
@@ -181,10 +184,10 @@ export default function FindYourType() {
       cast:       castInput.trim()      ? parseCSV(castInput)      : null,
       director:   directorInput.trim()  || null,
       keywords:   keywordsInput.trim()  ? parseCSV(keywordsInput)  : null,
+      language:   language || null,
       min_year:   minYear,
       min_rating: minRating,
       strict,
-      top_n: topN,
     };
 
     try {
@@ -264,17 +267,24 @@ export default function FindYourType() {
           />
         </div>
 
-        {/* Top N */}
         <div className="fyt-field">
-          <label>Results</label>
+          <label htmlFor="recommendation-language">Language</label>
           <select
+            id="recommendation-language"
             className="fyt-input"
-            value={topN}
-            onChange={(e) => setTopN(Number(e.target.value))}
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
           >
-            {[6, 10, 12, 20, 30].map((n) => (
-              <option key={n} value={n}>{n} movies</option>
-            ))}
+            <option value="">Any language</option>
+            <option value="en-US">English</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="ja-JP">Japanese</option>
+            <option value="ko-KR">Korean</option>
+            <option value="pt-BR">Portuguese</option>
+            <option value="zh-CN">Chinese</option>
           </select>
         </div>
 
@@ -355,7 +365,7 @@ export default function FindYourType() {
       {/* Loading skeletons */}
       {loading && (
         <div className="fyt-skeleton-grid">
-          {Array.from({ length: topN > 10 ? 12 : 6 }).map((_, i) => (
+          {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} className="fyt-skeleton" />
           ))}
         </div>

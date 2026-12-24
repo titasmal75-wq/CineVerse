@@ -31,11 +31,17 @@ Create `ml service/.env`:
 ```dotenv
 NVIDIA_API_KEY=your_nvidia_api_key
 NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+# Set one TMDB credential for recommendation fallback:
+TMDB_ACCESS_TOKEN=your_tmdb_v4_read_access_token
+# Alternatively, use a TMDB v3 API key:
+# TMDB_API_KEY=your_tmdb_v3_api_key
 # Optional:
 # NVIDIA_API_BASE_URL=https://integrate.api.nvidia.com/v1/chat/completions
 ```
 
 The service also checks `NIVIDIA_API` for backward compatibility.
+TMDB credentials are read only by the backend ML service and must not be added
+to frontend environment variables.
 
 ## Train the recommender
 
@@ -51,7 +57,12 @@ cd Recommadation_Pipeline
 python train.py
 ```
 
-Training creates processed data and model artifacts under `Recommadation_Pipeline/artifacts/`. The API requires these artifacts before recommendation endpoints can be used.
+Training creates processed data and model artifacts under
+`Recommadation_Pipeline/artifacts/`. The API runs the local recommender first.
+It returns up to 10 valid ML results, fills missing results with TMDB Discover,
+and uses TMDB Popular if Discover does not provide enough candidates. TMDB
+fallback requires one of the credentials above; if TMDB is unavailable, any
+valid ML results are still returned.
 
 ## Run
 
@@ -79,4 +90,6 @@ The frontend uses `VITE_ML_API_URL` and defaults to `http://localhost:8000`.
 | `GET` | `/genres` | List available genres |
 | `POST` | `/assistant/chat` | CineMate AI chat |
 
-The `/recommend` endpoint accepts genres, cast, director, keywords, minimum year, minimum rating, strict matching, and `top_n` fields.
+The `/recommend` endpoint accepts genres, cast, director, keywords, language,
+minimum year, minimum rating, and strict matching. Responses contain no more
+than 10 movies and mark each result with `source: "ml"` or `source: "tmdb"`.
