@@ -2,6 +2,8 @@
 
 CineVerse is a full-stack movie discovery application with authentication, TMDB-powered movie data, personal saved collections, content-based recommendations, and a CineMate AI assistant.
 
+**Live website:** [Open CineVerse](https://cine-verse-ciuw.vercel.app/)
+
 ## Repository Structure
 
 | Component | Path | Responsibility |
@@ -112,9 +114,9 @@ Open `http://localhost:5173`.
 
 The current deployment configuration is:
 
-- Frontend: `https://cine-verse-ciuw.vercel.app`
-- Backend: `https://cineverse-backend-868u.onrender.com`
-- ML service: `https://cineverse-zhd7.onrender.com`
+- Frontend: [CineVerse website](https://cine-verse-ciuw.vercel.app/)
+- Backend: [CineVerse backend](https://cineverse-backend-868u.onrender.com)
+- ML service: [CineVerse ML API](https://cineverse-zhd7.onrender.com)
 
 Set these production environment variables:
 
