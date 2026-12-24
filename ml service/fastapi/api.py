@@ -73,12 +73,37 @@ class AssistantChatResponse(BaseModel):
 
 
 class Movie(BaseModel):
+    id: Optional[int] = None
     title:       str
     release_year: Optional[float]
     genres:      Optional[str]
+    overview: Optional[str] = None
     vote_average: Optional[float]
     final_score: Optional[float] = None
     quality_score: Optional[float] = None
+
+
+TMDB_GENRE_IDS = {
+    "Action": 28,
+    "Adventure": 12,
+    "Animation": 16,
+    "Comedy": 35,
+    "Crime": 80,
+    "Documentary": 99,
+    "Drama": 18,
+    "Family": 10751,
+    "Fantasy": 14,
+    "History": 36,
+    "Horror": 27,
+    "Music": 10402,
+    "Mystery": 9648,
+    "Romance": 10749,
+    "Science Fiction": 878,
+    "TV Movie": 10770,
+    "Thriller": 53,
+    "War": 10752,
+    "Western": 37,
+}
 
 
 @app.get("/")
@@ -88,7 +113,92 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    try:
+        get_recommender()
+        return {
+            "status": "healthy",
+            "recommender": "ready",
+        }
+    except Exception as exc:
+        tmdb_key = os.getenv("TMDB_API_KEY") or os.getenv("TMDB_ACCESS_TOKEN")
+        if tmdb_key:
+            return {
+                "status": "healthy",
+                "recommender": "tmdb-fallback",
+                "detail": str(exc),
+            }
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "degraded",
+                "recommender": "unavailable",
+                "detail": str(exc),
+            },
+        )
+
+
+async def tmdb_fallback(req: RecommendRequest) -> List[dict]:
+    tmdb_key = os.getenv("TMDB_API_KEY")
+    tmdb_token = os.getenv("TMDB_ACCESS_TOKEN")
+    if not tmdb_key and not tmdb_token:
+        raise HTTPException(
+            status_code=503,
+            detail="Recommendation model artifacts and TMDB credentials are unavailable.",
+        )
+
+    params = {
+        "sort_by": "popularity.desc",
+        "include_adult": "false",
+        "page": 1,
+    }
+    if req.genres:
+        genre_ids = [TMDB_GENRE_IDS[g] for g in req.genres if g in TMDB_GENRE_IDS]
+        if genre_ids:
+            params["with_genres"] = ",".join(str(genre_id) for genre_id in genre_ids)
+    if req.min_year:
+        params["primary_release_date.gte"] = f"{req.min_year}-01-01"
+    if req.min_rating:
+        params["vote_average.gte"] = req.min_rating
+    if req.top_n:
+        params["page"] = 1
+
+    headers = {"accept": "application/json"}
+    if tmdb_token:
+        headers["Authorization"] = f"Bearer {tmdb_token}"
+    else:
+        params["api_key"] = tmdb_key
+
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        response = await client.get(
+            "https://api.themoviedb.org/3/discover/movie",
+            headers=headers,
+            params=params,
+        )
+        response.raise_for_status()
+        items = response.json().get("results", [])
+
+    genre_lookup = {genre_id: name for name, genre_id in TMDB_GENRE_IDS.items()}
+    return [
+        {
+            "id": item.get("id"),
+            "title": item.get("title"),
+            "release_year": (
+                int(item["release_date"][:4])
+                if item.get("release_date")
+                else None
+            ),
+            "genres": ", ".join(
+                genre_lookup.get(genre_id, "")
+                for genre_id in item.get("genre_ids", [])
+                if genre_lookup.get(genre_id)
+            ),
+            "overview": item.get("overview"),
+            "vote_average": item.get("vote_average"),
+            "quality_score": item.get("popularity", 0) / 1000,
+            "final_score": item.get("vote_average", 0) / 10,
+        }
+        for item in items[:req.top_n or 10]
+    ]
 
 
 @app.post("/assistant/chat", response_model=AssistantChatResponse)
@@ -156,9 +266,9 @@ async def assistant_chat(req: AssistantChatRequest):
 
 
 @app.post("/recommend", response_model=List[Movie])
-def recommend(req: RecommendRequest):
-    recommender = get_recommender()
+async def recommend(req: RecommendRequest):
     try:
+        recommender = get_recommender()
         results = recommender.recommend(
             genres=req.genres,
             cast=req.cast,
@@ -169,8 +279,8 @@ def recommend(req: RecommendRequest):
             strict=req.strict,
             top_n=req.top_n,
         )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        return await tmdb_fallback(req)
 
     if results.empty:
         return []
@@ -181,7 +291,10 @@ def recommend(req: RecommendRequest):
 @app.get("/movies/search")
 def search_movies(q: str, limit: int = 20):
     """Search movies by title."""
-    recommender = get_recommender()
+    try:
+        recommender = get_recommender()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     matches = recommender.movies[
         recommender.movies["title"].str.contains(q, case=False, na=False)
     ][["title", "release_year", "genres", "vote_average"]].head(limit)
@@ -191,7 +304,10 @@ def search_movies(q: str, limit: int = 20):
 @app.get("/genres")
 def list_genres():
     """Return all unique genres."""
-    recommender = get_recommender()
+    try:
+        recommender = get_recommender()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     import ast
     genres = set()
     for val in recommender.movies["genres_list"].dropna():

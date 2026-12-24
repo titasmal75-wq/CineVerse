@@ -108,6 +108,28 @@ Open `http://localhost:5173`.
 | Frontend | `VITE_API_BASE_URL` | Backend movie API base |
 | Frontend | `VITE_ML_API_URL` | FastAPI base URL |
 
+## Deployment URLs
+
+The current deployment configuration is:
+
+- Frontend: `https://cine-verse-ciuw.vercel.app`
+- Backend: `https://cineverse-backend-868u.onrender.com`
+- ML service: `https://cineverse-zhd7.onrender.com`
+
+Set these production environment variables:
+
+```dotenv
+# Backend on Render
+CLIENT_URL=https://cine-verse-ciuw.vercel.app
+
+# Frontend on Vercel
+VITE_API_URL=https://cineverse-backend-868u.onrender.com/api
+VITE_API_BASE_URL=https://cineverse-backend-868u.onrender.com/api/movies
+VITE_ML_API_URL=https://cineverse-zhd7.onrender.com
+```
+
+Do not include a trailing slash in `CLIENT_URL`. The frontend values above are normally configured in Vercel, then the frontend must be redeployed after environment-variable changes.
+
 ## Component Documentation
 
 - [Frontend README](frontend/README.md)
