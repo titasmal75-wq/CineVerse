@@ -31,7 +31,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://cine-verse-ciuw.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -138,8 +141,8 @@ def health():
 
 
 async def tmdb_fallback(req: RecommendRequest) -> List[dict]:
-    tmdb_key = os.getenv("TMDB_API_KEY")
-    tmdb_token = os.getenv("TMDB_ACCESS_TOKEN")
+    tmdb_key = (os.getenv("TMDB_API_KEY") or "").strip()
+    tmdb_token = (os.getenv("TMDB_ACCESS_TOKEN") or "").strip()
     if not tmdb_key and not tmdb_token:
         raise HTTPException(
             status_code=503,
@@ -168,14 +171,24 @@ async def tmdb_fallback(req: RecommendRequest) -> List[dict]:
     else:
         params["api_key"] = tmdb_key
 
-    async with httpx.AsyncClient(timeout=20.0) as client:
-        response = await client.get(
-            "https://api.themoviedb.org/3/discover/movie",
-            headers=headers,
-            params=params,
-        )
-        response.raise_for_status()
-        items = response.json().get("results", [])
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.get(
+                "https://api.themoviedb.org/3/discover/movie",
+                headers=headers,
+                params=params,
+            )
+            response.raise_for_status()
+            items = response.json().get("results", [])
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail="TMDB request timed out.") from exc
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"TMDB returned HTTP {exc.response.status_code}.",
+        ) from exc
+    except httpx.RequestError as exc:
+        raise HTTPException(status_code=502, detail="Could not reach TMDB.") from exc
 
     genre_lookup = {genre_id: name for name, genre_id in TMDB_GENRE_IDS.items()}
     return [
@@ -280,7 +293,15 @@ async def recommend(req: RecommendRequest):
             top_n=req.top_n,
         )
     except Exception:
-        return await tmdb_fallback(req)
+        try:
+            return await tmdb_fallback(req)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Recommendation model is unavailable and TMDB fallback failed.",
+            ) from exc
 
     if results.empty:
         return []
@@ -294,7 +315,47 @@ def search_movies(q: str, limit: int = 20):
     try:
         recommender = get_recommender()
     except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        tmdb_key = (os.getenv("TMDB_API_KEY") or "").strip()
+        tmdb_token = (os.getenv("TMDB_ACCESS_TOKEN") or "").strip()
+        if not tmdb_key and not tmdb_token:
+            raise HTTPException(
+                status_code=503,
+                detail="Movie catalog artifacts and TMDB credentials are unavailable.",
+            ) from exc
+
+        params = {"query": q, "page": 1}
+        headers = {"accept": "application/json"}
+        if tmdb_token:
+            headers["Authorization"] = f"Bearer {tmdb_token}"
+        else:
+            params["api_key"] = tmdb_key
+
+        try:
+            with httpx.Client(timeout=20.0) as client:
+                response = client.get(
+                    "https://api.themoviedb.org/3/search/movie",
+                    headers=headers,
+                    params=params,
+                )
+                response.raise_for_status()
+        except httpx.HTTPError as search_exc:
+            raise HTTPException(status_code=502, detail="Could not search TMDB.") from search_exc
+
+        items = response.json().get("results", [])
+        return [
+            {
+                "title": item.get("title"),
+                "release_year": (
+                    int(item["release_date"][:4])
+                    if item.get("release_date")
+                    else None
+                ),
+                "genres": None,
+                "vote_average": item.get("vote_average"),
+            }
+            for item in items[:limit]
+        ]
+
     matches = recommender.movies[
         recommender.movies["title"].str.contains(q, case=False, na=False)
     ][["title", "release_year", "genres", "vote_average"]].head(limit)
@@ -306,8 +367,8 @@ def list_genres():
     """Return all unique genres."""
     try:
         recommender = get_recommender()
-    except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception:
+        return sorted(TMDB_GENRE_IDS)
     import ast
     genres = set()
     for val in recommender.movies["genres_list"].dropna():
